@@ -1,0 +1,9 @@
+Welcome to the CLImber wiki!
+
+This will serve as the primary documentation for the CLImber library.
+
+* [Defining Commands](defining_commands)
+* [Defining Command Handlers]
+* [Defining Options]
+* [How CLImber Picks a Handler]
+* [Documenting Your CLImber Interface]
