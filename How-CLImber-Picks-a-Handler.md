@@ -1,0 +1,8 @@
+CLImber is designed to handle command line arguments that follow a specific format:
+`program_name command_string [options] [arguments]`
+
+When executing, the first thing CLImber does is find a class decorated with the CommandClassAttribute with a matching command name. Each program can have at most a single class per command name. If no class is found with a matching command name then an exception is shown with the message "No handler registered for command: XXXX".
+
+Assuming a class is registered to handle the command CLImber will start to look at the methods of that class that have been decorated with CommandHandlerAttribute. CLImber will filter the available command handler methods based on the number of arguments supplied first. It will then order the remaining methods based on how "specific" the method signatures are. Strings are considered the most "generic" argument type. Since all arguments are supplied to the application as a string we can guarantee that we can always pass an argument as a string. Any argument that is not a string is therefore a more "specific" data type.
+
+CLImber will start with the command handler methods that have the most number of non-string arguments. CLImber will then attempt to convert the supplied string arguments to the types for the first command handler method. If any of the conversions fail CLImber will move on to the next available command handler method and attempt to convert the string arguments to the method argument types. This process will repeat until all attempted conversions succeed and a handler method is called OR no more methods are available to go through the conversion attempts.
