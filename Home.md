@@ -6,4 +6,4 @@ This will serve as the primary documentation for the CLImber library.
 * [Defining Command Handlers](./Defining-Command-Handlers)
 * [Defining Options]
 * [How CLImber Picks a Handler]
-* [Documenting Your CLImber Interface]
+* [Documenting Your CLImber Interface](./How-CLImber-Picks-a-Handler)
