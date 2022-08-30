@@ -4,7 +4,7 @@ Any method in a class decorated with CommandClassAttribute that is decorated wit
 
 In the following class definition:
     
-    [CommandClass("add d", ShortDescription = "Add numbers together")]
+    [CommandClass("add", ShortDescription = "Add numbers together")]
     public class Add
     {
         [CommandHandler]
@@ -28,7 +28,7 @@ The above code would register the IPAddress type with CLImber so it can convert 
 
 Referring back to the original AddNumbers example:
 
-    [CommandClass("add d", ShortDescription = "Add numbers together")]
+    [CommandClass("add", ShortDescription = "Add numbers together")]
     public class Add
     {
         [CommandHandler]
@@ -38,8 +38,9 @@ Referring back to the original AddNumbers example:
         }
     }
 
-But more than two numbers can be added at a time. It would be beneficial for the AddNumbers method to handle any number of numbers. This can be accomplished by changing the argument to an array:
+More than two numbers can be added at a time. It would be beneficial for the AddNumbers method to handle any number of numbers. This can be accomplished by changing the argument to an array:
 
+    [CommandClass("add", ShortDescription = "Add numbers together")]
     public class Add
     {
         [CommandHandler]
